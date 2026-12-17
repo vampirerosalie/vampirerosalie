@@ -937,6 +937,14 @@ export default function Home() {
     };
     const readRoute = () => {
       const marketParams = new URLSearchParams(window.location.search);
+      if (marketParams.get('battle') === '19') {
+        const guest = ['join', 'room', 'student'].some(key => marketParams.has(key));
+        const hostPin = marketParams.get('host') || '';
+        const joinPin = marketParams.get('join') || marketParams.get('room') || '';
+        const intent = guest ? (/^\d{5}$/.test(joinPin) ? 'join=' + joinPin : 'student=1') : (/^\d{5}$/.test(hostPin) ? 'host=' + hostPin : 'teacher=1');
+        window.location.replace('/hotel/index.html?' + intent);
+        return;
+      }
       let sasteraStudent: string | null = null;
       try { sasteraStudent = window.sessionStorage.getItem('sastera:student-room'); } catch {}
       if (marketParams.get('battle') === '16' || (!window.location.search && sasteraStudent !== null)) {

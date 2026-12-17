@@ -22,10 +22,10 @@ async function readBody(request) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) throw new GameError('Use a JSON object.', 'INVALID_JSON', 400);
   return body;
 }
-export function createRoomHandler({ namespace, battle, Store, setList, tickBeforeReview = false }) {
+export function createRoomHandler({ namespace, battle, Store, setList, tickBeforeReview = false, joinPath = `/battle${battle}/index.html` }) {
   const api = '/api/' + namespace;
   const roomPath = new RegExp('^' + api + '/rooms/(\\d{5})/(join|state|review|action|qr\\.svg)$');
-  const joinUrl = (origin, pin) => `${origin}/battle${battle}/index.html?join=${pin}`;
+  const joinUrl = (origin, pin) => `${origin}${joinPath}?join=${pin}`;
   const links = (state, origin) => ({ ...state, joinUrl: joinUrl(origin, state.pin) });
   return async function handleRoomRequest(request, db, options = {}) {
     try {

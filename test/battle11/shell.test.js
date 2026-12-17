@@ -16,14 +16,16 @@ function component(file, overrides = {}) {
   return exports;
 }
 
-test('one shared menu renders all sixteen battles including the default teacher menu', () => {
+test('one shared menu renders the existing battles and Hotel After Midnight', () => {
   const { BattleTabs, BATTLE_CHOICES } = component('battle-tabs.tsx');
-  assert.deepEqual(Array.from(BATTLE_CHOICES, row => row[0]), [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]);
-  for (const selected of [1, 7, 11, 12, 13, 14, 15, 16]) {
+  assert.deepEqual(Array.from(BATTLE_CHOICES, row => row[0]), [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,19]);
+  for (const selected of [1, 7, 11, 12, 13, 14, 15, 16, 19]) {
     let clicked;
     const element = BattleTabs({ selected, onSelect: battle => { clicked = battle; } });
     const html = renderToStaticMarkup(element);
-    assert.equal((html.match(/role="tab"/g) || []).length, 16);
+    assert.equal((html.match(/role="tab"/g) || []).length, 17);
+    assert.match(html, /Hotel After Midnight/);
+    element.props.children[16].props.onClick(); assert.equal(clicked, 19);
     assert.match(html, /Misi 10 Markah/);
     assert.match(html, /Meniti Impian: Card Battle/);
     assert.match(html, /Paintball Showdown/);

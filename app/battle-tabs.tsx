@@ -7,6 +7,7 @@ export const BATTLE_CHOICES = [
   [10, 'Lantern Keeper’s Secret'], [11, 'The Missing Museum Jewel'], [12, 'Treasure Raid'], [13, 'Territory Wars'],
   [14, 'Paintball Showdown'], [15, 'Meniti Impian: Card Battle'],
   [16, 'Misi 10 Markah'],
+  [19, 'Hotel After Midnight'],
 ] as const;
 
 export function battleTitle(battle: number) {
@@ -19,6 +20,6 @@ export function BattleTabs({ selected, busy = false, onSelect }: {
   return <div className="battle-tabs" role="tablist">{BATTLE_CHOICES.map(([battle, description]) =>
     <button type="button" key={battle} role="tab" aria-selected={battle === selected}
       className={battle === selected ? 'active' : ''} disabled={busy}
-      onClick={() => onSelect(battle)}><b>{battle}</b><span>BATTLE {battle}<small>{description}</small></span></button>
+      onClick={() => onSelect(battle)}>{battle === 19 ? <img src="/hotel/art/env-cover.webp" width="38" height="38" loading="lazy" alt="" style={{ objectFit: 'cover', borderRadius: 6 }} /> : <b>{battle}</b>}<span>BATTLE {battle}<small>{description}</small></span></button>
   )}</div>;
 }
