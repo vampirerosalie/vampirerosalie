@@ -2,11 +2,13 @@ import {esc, artwork, items} from './guide.js';
 import {studentView,scoreTable,documentView} from './student.js';
 import {renderTeacher,handleTeacherEvent} from './teacher.js';
 import {installMusic} from './music.js';
+import {installFullscreen} from './fullscreen.js';
 
 const params=new URLSearchParams(location.search);
 const projector=params.has('projector');
 const host=!projector&&!params.has('join')&&!params.has('student')&&(params.has('teacher')||params.has('host'));
 const role=projector?'public':host?'host':'student';
+installFullscreen();
 const main=document.getElementById('hotel-main'), drawer=document.getElementById('drawer'), toastBox=document.getElementById('toast');
 const prefix='hotel-midnight:', api='/api/hotel/rooms';
 const uuid=()=>crypto.randomUUID();
@@ -218,7 +220,7 @@ async function handleClick(el){
 async function guard(el,fn){if(el?.dataset.pending)return;if(el)el.dataset.pending='1';try{await fn();}catch(e){toast(e.message||'Please try again.');}finally{if(el)delete el.dataset.pending;}}
 document.addEventListener('click',ev=>{
   const el=ev.target.closest('button,a');if(!el)return;
-  if(el.id==='fullscreen'){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else document.documentElement.requestFullscreen?.().catch(()=>toast('Use your browser’s full-screen control.'));return;}
+  if(el.id==='fullscreen')return;
   if(el.id==='mute'){muted=!muted;store('sound',muted?'off':'on');if(!muted){const C=window.AudioContext||window.webkitAudioContext;if(C)audioCtx??=new C();audioCtx?.resume().then(()=>sound('bell')).catch(()=>{});}render();return;}
   if(el.dataset.do){guard(el,()=>handleClick(el));return;}
   if((host||projector)&&state)guard(el,()=>handleTeacherEvent(ev,state,ui,ctx));
@@ -249,8 +251,9 @@ document.addEventListener('pointermove',ev=>{
     document.body.append(ghost);keyDrag.ghost=ghost;
   }
   keyDrag.ghost.style.left=ev.clientX+'px';keyDrag.ghost.style.top=ev.clientY+'px';
-  if(ev.clientY>innerHeight-50)window.scrollBy(0,16);
-  else if(ev.clientY<50)window.scrollBy(0,-16);
+  const scrollArea=document.documentElement.hasAttribute('data-hotel-fullscreen')?document.body:window;
+  if(ev.clientY>innerHeight-50)scrollArea.scrollBy(0,16);
+  else if(ev.clientY<50)scrollArea.scrollBy(0,-16);
   const over=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('[data-guest]');
   if(keyDrag.over!==over){
     keyDrag.over?.classList.remove('key-drop-target');over?.classList.add('key-drop-target');keyDrag.over=over;

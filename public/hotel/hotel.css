@@ -50,3 +50,6 @@ dialog::backdrop{background:#0b111cba}.close-drawer{position:absolute;right:.45r
 #hotel-music{display:flex;align-items:center;gap:.45rem;max-width:100%;font-size:.86rem;flex-wrap:wrap}
 #music-volume{width:clamp(5rem,11vw,9.5rem);height:42px;accent-color:#e4af51;cursor:pointer;margin:0}
 #music-level{min-width:3.4ch;font-variant-numeric:tabular-nums}
+html[data-hotel-fullscreen]{overflow:hidden;overscroll-behavior-y:none}
+html[data-hotel-fullscreen] body{position:fixed;inset:0;min-height:0;overflow-y:auto;overscroll-behavior-y:none}
+html[data-hotel-fullscreen] #drawer{overscroll-behavior-y:none}
