@@ -1,6 +1,7 @@
 import {esc, artwork, items} from './guide.js';
 import {studentView,scoreTable,documentView} from './student.js';
 import {renderTeacher,handleTeacherEvent} from './teacher.js';
+import {installMusic} from './music.js';
 
 const params=new URLSearchParams(location.search);
 const projector=params.has('projector');
@@ -11,6 +12,7 @@ const prefix='hotel-midnight:', api='/api/hotel/rooms';
 const uuid=()=>crypto.randomUUID();
 function read(k){try{return localStorage.getItem(prefix+k)||'';}catch{return '';}}
 function store(k,v){try{if(v)localStorage.setItem(prefix+k,v);else localStorage.removeItem(prefix+k);}catch{}}
+if(host)installMusic(read,store,toast);
 let pin=params.get('projector')||params.get('join')||params.get('host')||read(role+'-room');
 if(!/^\d{5}$/.test(pin))pin='';
 let token=role==='public'?'':read(role+':'+pin);
@@ -183,7 +185,7 @@ function scene(){
 function render(){
   document.body.dataset.scene=scene();document.body.dataset.role=role;
   document.getElementById('hub').hidden=!host;document.getElementById('pin-label').textContent=state?'PIN '+pin:'';
-  const soundButton=document.getElementById('mute');soundButton.textContent=muted?'Sound off':'Sound on';soundButton.setAttribute('aria-pressed',String(!muted));
+  const soundButton=document.getElementById('mute');soundButton.textContent=muted?'Effects off':'Effects on';soundButton.setAttribute('aria-pressed',String(!muted));
   const content=!state?landing():host||projector?renderTeacher(state,ui,ctx):studentView(state,ui,currentCase,localValues());
   const recovered=recovery&&!host&&!projector?'<button class="quiet" data-do="recovery">Recover draft from this phone</button>':'';
   markup(main,content+recovered);syncLabel();clock();

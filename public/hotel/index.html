@@ -12,7 +12,14 @@
 </head>
 <body data-scene="cover">
   <div class="backdrop" aria-hidden="true"></div>
-  <header id="mast"><a id="hub" href="/?teacher=1" hidden>Grammar Battle</a><strong>Hotel After Midnight</strong><span id="pin-label"></span><button id="mute" class="small-tool" aria-pressed="false">Sound off</button><button id="fullscreen" class="small-tool">Full screen</button></header>
+  <header id="mast"><a id="hub" href="/?teacher=1" hidden>Grammar Battle</a><strong>Hotel After Midnight</strong><span id="pin-label"></span>
+    <div id="hotel-music" hidden>
+      <button type="button" id="music-toggle" class="small-tool" aria-pressed="false" title="Ancient Mysteries · Sperry Lion">Play music</button>
+      <label for="music-volume">Music volume</label>
+      <input id="music-volume" type="range" min="0" max="100" step="1" value="25">
+      <output for="music-volume" id="music-level">25%</output>
+    </div>
+    <button id="mute" class="small-tool" aria-pressed="false">Effects off</button><button id="fullscreen" class="small-tool">Full screen</button></header>
   <main id="hotel-main" aria-label="Hotel After Midnight"><p role="status">Opening the hotel…</p></main>
   <dialog id="drawer" aria-label="Hotel desk"><button id="close-drawer" class="close-drawer" aria-label="Close">×</button><div id="drawer-content"></div></dialog>
   <p id="toast" role="status" hidden></p>
